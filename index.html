@@ -527,6 +527,28 @@ footer p {
     input.value = ""; apply(); input.focus();
   });
 
+  // Tombol Ikuti: buka aplikasi Instagram langsung, cadangan ke halaman web
+  var followBtn = document.querySelector(".follow");
+  if (followBtn) {
+    followBtn.addEventListener("click", function (e) {
+      var ua = navigator.userAgent || "";
+      var web = followBtn.href;
+      var app = null;
+      if (/iPhone|iPad|iPod/i.test(ua)) app = "instagram://user?username=nexeniashop";
+      else if (/Android/i.test(ua)) app = "intent://instagram.com/_u/nexeniashop/#Intent;package=com.instagram.android;scheme=https;S.browser_fallback_url=" + encodeURIComponent(web) + ";end";
+      if (!app) return;
+      e.preventDefault();
+      var left = false;
+      function mark() { if (document.hidden) left = true; }
+      document.addEventListener("visibilitychange", mark);
+      location.href = app;
+      setTimeout(function () {
+        document.removeEventListener("visibilitychange", mark);
+        if (!left) window.open(web, "_blank", "noopener");
+      }, 1400);
+    });
+  }
+
   load();
 })();
 </script>
