@@ -5,122 +5,151 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Nexenia - Cari produk dari nomor video</title>
 <meta name="description" content="Ketik nomor produk dari caption video Nexenia, langsung ke produknya.">
-<meta name="theme-color" content="#F4F2F5">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F5F5F7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <meta property="og:title" content="Nexenia - Cari produk dari nomor video">
 <meta property="og:description" content="Ketik nomor produk dari caption video, langsung ke produknya.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%235A1E4D'/%3E%3Cpath d='M20 46V18h6l12 19V18h6v28h-6L26 27v19z' fill='%23fff'/%3E%3C/svg%3E">
-<link rel="preload" href="fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="avatar.png">
+<link rel="apple-touch-icon" href="avatar.png">
 <style>
-@font-face {
-  font-family: "Bricolage Grotesque";
-  src: url("fonts/bricolage.woff2") format("woff2");
-  font-weight: 200 800;
-  font-display: swap;
-}
-
 :root {
-  --paper: #F4F2F5;
-  --surface: #FFFFFF;
-  --ink: #1B1722;
-  --muted: #6B6475;
-  --line: #DCD6E0;
-  --plum: #5A1E4D;
-  --plum-dark: #431338;
-  --photo-bg: #E7E2EA;
-  --focus: #B4549F;
+  --bg: #F5F5F7;
+  --card: #FFFFFF;
+  --ink: #1D1D1F;
+  --muted: #6E6E73;
+  --field: #E8E8ED;
+  --photo: #F2F2F4;
+  --blue: #0071E3;
+  --blue-press: #0062C4;
+  --tint: rgba(0, 113, 227, 0.1);
+  --tag-bg: #1D1D1F;
+  --tag-ink: #FFFFFF;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #000000;
+    --card: #1C1C1E;
+    --ink: #F5F5F7;
+    --muted: #98989D;
+    --field: #1C1C1E;
+    --photo: #2C2C2E;
+    --blue: #2997FF;
+    --blue-press: #0A84FF;
+    --tint: rgba(41, 151, 255, 0.16);
+    --tag-bg: #F5F5F7;
+    --tag-ink: #1D1D1F;
+  }
 }
 
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
 body {
   margin: 0;
-  background: var(--paper);
+  background: var(--bg);
   color: var(--ink);
-  font-family: "Bricolage Grotesque", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  font-size: 16px;
-  line-height: 1.45;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Inter", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 17px;
+  line-height: 1.47;
+  letter-spacing: -0.022em;
   -webkit-font-smoothing: antialiased;
 }
 
 .page {
-  max-width: 540px;
+  max-width: 520px;
   margin: 0 auto;
-  padding: max(20px, env(safe-area-inset-top)) 16px max(28px, env(safe-area-inset-bottom));
+  padding: max(36px, env(safe-area-inset-top)) 16px max(32px, env(safe-area-inset-bottom));
 }
 
-/* ---------- Header ---------- */
-.brand {
-  display: flex;
-  align-items: center;
-  gap: 14px;
+/* ---------- Profil ---------- */
+.profile { text-align: center; }
+.avatar {
+  display: block;
+  width: 104px;
+  height: 104px;
+  margin: 0 auto;
+  border-radius: 50%;
+  object-fit: cover;
+  background: var(--photo);
 }
-.mark {
-  flex: none;
-  width: 52px;
-  height: 52px;
-  border-radius: 14px;
-  background: var(--plum);
-  display: grid;
-  place-items: center;
+.profile h1 {
+  margin: 16px 0 0;
+  font-size: 28px;
+  line-height: 1.14;
+  font-weight: 600;
+  letter-spacing: -0.026em;
 }
-.mark svg { width: 28px; height: 28px; }
-.brand h1 {
-  margin: 0;
-  font-size: 24px;
-  line-height: 1.1;
-  font-weight: 800;
-  letter-spacing: -0.02em;
-}
-.brand p {
-  margin: 3px 0 0;
-  font-size: 14px;
+.profile .handle {
+  margin: 4px 0 0;
+  font-size: 15px;
   color: var(--muted);
 }
+.profile .about {
+  margin: 10px 0 0;
+  font-size: 17px;
+}
+.follow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  margin-top: 16px;
+  padding: 0 18px;
+  border-radius: 999px;
+  background: var(--tint);
+  color: var(--blue);
+  font-size: 15px;
+  font-weight: 500;
+  text-decoration: none;
+}
+.follow:active { opacity: 0.7; }
 
-/* ---------- Search ---------- */
-.finder { margin: 22px 0 6px; }
+/* ---------- Cari ---------- */
+.finder { margin: 32px 0 0; }
 .finder label {
   display: block;
-  margin: 0 0 8px;
+  margin: 0 4px 8px;
   font-size: 15px;
   font-weight: 600;
 }
 .field { position: relative; }
+.field .glass {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  width: 20px;
+  height: 20px;
+  margin-top: -10px;
+  color: var(--muted);
+  pointer-events: none;
+}
 .field input {
   width: 100%;
-  height: 60px;
-  padding: 0 52px 0 18px;
-  border: 2px solid var(--ink);
-  border-radius: 12px;
-  background: var(--surface);
+  height: 52px;
+  padding: 0 48px 0 44px;
+  border: 0;
+  border-radius: 14px;
+  background: var(--field);
   color: var(--ink);
   font: inherit;
-  font-size: 26px;
-  font-weight: 700;
-  letter-spacing: 0.02em;
+  font-size: 20px;
+  font-weight: 500;
+  letter-spacing: 0;
   font-variant-numeric: tabular-nums;
   appearance: none;
   -webkit-appearance: none;
 }
-.field input::placeholder {
-  color: #A59EAE;
-  font-weight: 500;
-  letter-spacing: 0;
-  font-size: 18px;
-}
-.field input:focus-visible {
-  outline: 3px solid var(--focus);
-  outline-offset: 2px;
-}
+.field input::placeholder { color: var(--muted); font-weight: 400; font-size: 17px; }
+.field input:focus-visible { outline: 4px solid var(--tint); box-shadow: 0 0 0 2px var(--blue); }
 .field input::-webkit-search-cancel-button { display: none; }
 .clear {
   position: absolute;
-  right: 8px;
-  top: 8px;
+  right: 4px;
+  top: 4px;
   width: 44px;
   height: 44px;
   border: 0;
-  border-radius: 10px;
+  border-radius: 50%;
   background: transparent;
   color: var(--muted);
   cursor: pointer;
@@ -128,36 +157,34 @@ body {
   place-items: center;
 }
 .clear.on { display: grid; }
-.clear:focus-visible { outline: 3px solid var(--focus); }
+.clear:focus-visible { outline: 3px solid var(--blue); }
 .hint {
-  margin: 8px 2px 0;
-  font-size: 13.5px;
+  margin: 8px 4px 0;
+  font-size: 13px;
+  line-height: 1.38;
   color: var(--muted);
 }
 
-/* ---------- Status line ---------- */
+/* ---------- Status ---------- */
 .status {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
   gap: 12px;
-  margin: 22px 2px 10px;
-  font-size: 14px;
-  color: var(--muted);
+  margin: 28px 4px 12px;
   min-height: 21px;
+  font-size: 15px;
+  color: var(--muted);
 }
 .status button {
   border: 0;
   background: none;
   padding: 6px 0;
   font: inherit;
-  font-weight: 600;
-  color: var(--plum);
-  text-decoration: underline;
-  text-underline-offset: 3px;
+  color: var(--blue);
   cursor: pointer;
 }
-.status button:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.status button:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; border-radius: 4px; }
 
 /* ---------- Grid ---------- */
 .grid {
@@ -166,28 +193,32 @@ body {
   padding: 0;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px 12px;
+  gap: 12px;
 }
 .card { margin: 0; }
 .card a {
-  display: block;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
   color: inherit;
   text-decoration: none;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 10px;
+  background: var(--card);
+  border-radius: 22px;
   overflow: hidden;
   -webkit-tap-highlight-color: transparent;
+  transition: transform 0.18s ease;
 }
-.card a:active { transform: scale(0.985); }
-.card a:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.card a:active { transform: scale(0.97); }
+.card a:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
 
 .photo {
   position: relative;
-  aspect-ratio: 4 / 5;
-  background: var(--photo-bg);
+  aspect-ratio: 1 / 1;
+  background: var(--photo);
 }
 .photo img {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -203,43 +234,33 @@ body {
   font-size: 13px;
   color: var(--muted);
 }
-
-/* Hang tag: the number is the thing people came for */
 .tag {
   position: absolute;
-  left: 0;
-  top: 12px;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 6px 12px 6px 10px;
-  background: var(--surface);
-  border-radius: 0 6px 6px 0;
-  box-shadow: 0 1px 0 rgba(27, 23, 34, 0.18);
-}
-.tag::before {
-  content: "";
-  flex: none;
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--photo-bg);
-  box-shadow: inset 0 0 0 1.5px var(--line);
-}
-.tag b {
-  font-size: 19px;
-  line-height: 1;
-  font-weight: 800;
-  letter-spacing: 0.01em;
+  left: 10px;
+  top: 10px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--tag-bg);
+  color: var(--tag-ink);
+  font-size: 13px;
+  line-height: 1.3;
+  font-weight: 600;
+  letter-spacing: 0;
   font-variant-numeric: tabular-nums;
 }
 
-.meta { padding: 10px 12px 12px; }
+.meta {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 12px 14px 14px;
+}
 .meta h2 {
   margin: 0;
   font-size: 15px;
   line-height: 1.3;
   font-weight: 600;
+  letter-spacing: -0.016em;
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
@@ -248,99 +269,70 @@ body {
 }
 .buy {
   display: block;
-  margin-top: 10px;
-  padding: 10px 0;
-  border-radius: 8px;
-  background: var(--plum);
+  margin-top: auto;
+  padding: 8px 0;
+  border-radius: 999px;
+  background: var(--blue);
   color: #fff;
   text-align: center;
   font-size: 15px;
-  font-weight: 700;
+  font-weight: 500;
+  letter-spacing: -0.01em;
 }
-.card a:hover .buy { background: var(--plum-dark); }
+.meta h2 + .buy { margin-top: 12px; }
+.card a:hover .buy { background: var(--blue-press); }
 
-/* One match: give it room */
+/* Satu hasil: lebih lega */
 .grid.solo .card { grid-column: 1 / -1; }
-.grid.solo .photo { aspect-ratio: 1 / 1; max-height: 440px; width: 100%; }
-.grid.solo .tag b { font-size: 24px; }
-.grid.solo .tag { top: 16px; padding: 8px 16px 8px 12px; }
-.grid.solo .meta h2 { font-size: 18px; min-height: 0; }
-.grid.solo .buy { font-size: 17px; padding: 14px 0; }
+.grid.solo .photo { aspect-ratio: 3 / 2; width: 100%; }
+.grid.solo .tag { left: 16px; top: 16px; font-size: 15px; padding: 5px 13px; }
+.grid.solo .meta { padding: 18px 20px 20px; }
+.grid.solo .meta h2 { font-size: 21px; min-height: 0; letter-spacing: -0.022em; }
+.grid.solo .buy { font-size: 17px; padding: 12px 0; }
 
-/* ---------- Loading / empty / error ---------- */
-.skeleton .photo { animation: none; }
-.skeleton .meta h2 {
-  height: 1.1em;
-  width: 70%;
-  background: var(--photo-bg);
-  border-radius: 4px;
-  min-height: 0;
-}
-.skeleton .buy { background: var(--photo-bg); color: transparent; }
+/* ---------- Memuat / kosong / gagal ---------- */
+.skeleton .meta h2 { height: 1.1em; width: 70%; background: var(--photo); border-radius: 6px; min-height: 0; }
+.skeleton .buy { background: var(--photo); color: transparent; }
 
 .notice {
-  margin: 8px 0 0;
-  padding: 22px 18px;
-  border: 1px dashed var(--line);
-  border-radius: 10px;
-  background: var(--surface);
+  margin: 4px 0 0;
+  padding: 28px 20px;
+  border-radius: 22px;
+  background: var(--card);
   text-align: center;
 }
-.notice strong { display: block; font-size: 17px; margin-bottom: 4px; }
-.notice span { display: block; font-size: 14.5px; color: var(--muted); }
+.notice strong { display: block; font-size: 19px; font-weight: 600; margin-bottom: 4px; }
+.notice span { display: block; font-size: 15px; color: var(--muted); }
 .notice button {
-  margin-top: 14px;
+  margin-top: 18px;
   min-height: 44px;
-  padding: 0 20px;
-  border: 2px solid var(--ink);
-  border-radius: 10px;
-  background: transparent;
-  color: var(--ink);
+  padding: 0 22px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--tint);
+  color: var(--blue);
   font: inherit;
-  font-weight: 700;
+  font-size: 15px;
+  font-weight: 500;
   cursor: pointer;
 }
-.notice button:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.notice button:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
 
 /* ---------- Footer ---------- */
-footer {
-  margin-top: 34px;
-  padding-top: 20px;
-  border-top: 1px solid var(--line);
-  text-align: center;
-}
-footer .follow {
-  display: inline-flex;
-  align-items: center;
-  min-height: 48px;
-  padding: 0 22px;
-  border-radius: 12px;
-  background: var(--ink);
-  color: #fff;
-  font-weight: 700;
-  font-size: 16px;
-  text-decoration: none;
-}
-footer .follow:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+footer { margin-top: 40px; text-align: center; }
 footer p {
-  margin: 14px auto 0;
-  max-width: 34ch;
-  font-size: 12.5px;
+  margin: 0 auto;
+  max-width: 36ch;
+  font-size: 12px;
+  line-height: 1.4;
   color: var(--muted);
 }
 
-.sr {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip: rect(0 0 0 0);
-  white-space: nowrap;
-}
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 @media (min-width: 480px) {
-  .page { padding-top: 32px; }
-  .grid { gap: 16px 14px; }
+  .page { padding-top: 56px; }
+  .grid { gap: 14px; }
 }
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; animation: none !important; }
@@ -351,24 +343,23 @@ footer p {
 <body>
 <div class="page">
 
-  <header class="brand">
-    <div class="mark" aria-hidden="true">
-      <svg viewBox="0 0 64 64"><path d="M16 50V14h8l16 24V14h8v36h-8L24 26v24z" fill="#fff"/></svg>
-    </div>
-    <div>
-      <h1>Nexenia</h1>
-      <p>Fashion wanita pilihan, @nexeniashop</p>
-    </div>
+  <header class="profile">
+    <img class="avatar" src="avatar.png" width="104" height="104" alt="Foto profil Nexenia">
+    <h1>Nexenia</h1>
+    <p class="handle">@nexeniashop</p>
+    <p class="about">Fashion wanita pilihan</p>
+    <a class="follow" href="https://www.instagram.com/nexeniashop/" target="_blank" rel="noopener">Ikuti di Instagram</a>
   </header>
 
   <section class="finder" aria-label="Cari produk">
     <label for="q">Nomor produk di caption video</label>
     <div class="field">
+      <svg class="glass" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" stroke="currentColor" stroke-width="2"/><path d="M13 13l4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
       <input id="q" type="search" inputmode="numeric" enterkeyhint="search"
              autocomplete="off" autocapitalize="off" spellcheck="false"
-             placeholder="Ketik nomor, misalnya 1001">
+             placeholder="Contoh: 1001">
       <button class="clear" id="clear" type="button" aria-label="Hapus nomor">
-        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="currentColor" opacity=".35"/><path d="M7 7l6 6M13 7l-6 6" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg>
       </button>
     </div>
     <p class="hint">Hasil langsung muncul saat kamu mengetik.</p>
@@ -384,7 +375,6 @@ footer p {
   <div id="notice"></div>
 
   <footer>
-    <a class="follow" href="https://www.instagram.com/nexeniashop/" target="_blank" rel="noopener">Follow @nexeniashop di Instagram</a>
     <p>Beberapa tombol beli memakai link afiliasi. Harga untuk kamu tetap sama.</p>
   </footer>
 </div>
@@ -414,7 +404,7 @@ footer p {
     return '<li class="card"><a href="' + esc(safeUrl(p.link)) + '" target="_blank" rel="noopener sponsored" aria-label="Beli ' + esc(p.name) + ', nomor ' + esc(p.no) + '">' +
       '<div class="photo">' +
         '<img src="' + esc(safeUrl(p.image)) + '" alt="' + esc(p.name) + '" loading="lazy" decoding="async" referrerpolicy="no-referrer">' +
-        '<span class="tag"><b>' + esc(p.no) + '</b></span>' +
+        '<span class="tag">No. ' + esc(p.no) + '</span>' +
       '</div>' +
       '<div class="meta"><h2>' + esc(p.name) + '</h2><span class="buy">Beli sekarang</span></div>' +
     '</a></li>';
