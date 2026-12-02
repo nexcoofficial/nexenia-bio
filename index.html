@@ -58,60 +58,76 @@ body {
 .page {
   max-width: 520px;
   margin: 0 auto;
-  padding: max(36px, env(safe-area-inset-top)) 16px max(32px, env(safe-area-inset-bottom));
+  padding: max(14px, env(safe-area-inset-top)) 14px max(32px, env(safe-area-inset-bottom));
 }
 
 /* ---------- Profil ---------- */
-.profile { text-align: center; }
+.profile {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px;
+  background: var(--card);
+  border-radius: 22px;
+}
 .avatar {
+  flex: none;
   display: block;
-  width: 104px;
-  height: 104px;
-  margin: 0 auto;
+  width: 60px;
+  height: 60px;
   border-radius: 50%;
   object-fit: cover;
   background: var(--photo);
 }
-.profile h1 {
-  margin: 16px 0 0;
-  font-size: 28px;
-  line-height: 1.14;
-  font-weight: 600;
-  letter-spacing: -0.026em;
+.who { flex: 1; min-width: 0; }
+.who .top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
 }
-.profile .handle {
-  margin: 4px 0 0;
-  font-size: 15px;
+.who h1 {
+  margin: 0;
+  font-size: 20px;
+  line-height: 1.2;
+  font-weight: 600;
+  letter-spacing: -0.024em;
+}
+.who .handle {
+  margin: 1px 0 0;
+  font-size: 14px;
+  line-height: 1.3;
   color: var(--muted);
 }
-.profile .about {
-  margin: 10px 0 0;
-  font-size: 17px;
-}
 .follow {
+  flex: none;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 36px;
-  margin-top: 16px;
-  padding: 0 18px;
+  min-height: 32px;
+  padding: 0 16px;
   border-radius: 999px;
-  background: var(--tint);
-  color: var(--blue);
-  font-size: 15px;
+  background: var(--blue);
+  color: #fff;
+  font-size: 14px;
   font-weight: 500;
+  letter-spacing: -0.01em;
   text-decoration: none;
 }
-.follow:active { opacity: 0.7; }
+.follow:hover { background: var(--blue-press); }
+.follow:active { opacity: 0.75; }
+.follow:focus-visible { outline: 3px solid var(--tint); box-shadow: 0 0 0 2px var(--blue); }
 
 /* ---------- Cari ---------- */
-.finder { margin: 32px 0 0; }
+.finder { margin: 14px 0 0; }
 .finder label {
   display: block;
   margin: 0 4px 8px;
   font-size: 15px;
+  line-height: 1.35;
   font-weight: 600;
 }
+.finder label span { display: block; font-weight: 400; font-size: 14px; color: var(--muted); }
 .field { position: relative; }
 .field .glass {
   position: absolute;
@@ -171,7 +187,7 @@ body {
   align-items: baseline;
   justify-content: space-between;
   gap: 12px;
-  margin: 28px 4px 12px;
+  margin: 20px 4px 10px;
   min-height: 21px;
   font-size: 15px;
   color: var(--muted);
@@ -331,7 +347,7 @@ footer p {
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 @media (min-width: 480px) {
-  .page { padding-top: 56px; }
+  .page { padding-top: 32px; }
   .grid { gap: 14px; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -344,15 +360,18 @@ footer p {
 <div class="page">
 
   <header class="profile">
-    <img class="avatar" src="avatar.png" width="104" height="104" alt="Foto profil Nexenia">
-    <h1>Nexenia</h1>
-    <p class="handle">@nexeniashop</p>
-    <p class="about">Fashion wanita pilihan</p>
-    <a class="follow" href="https://www.instagram.com/nexeniashop/" target="_blank" rel="noopener">Ikuti di Instagram</a>
+    <img class="avatar" src="avatar.png" width="60" height="60" alt="Foto profil Nexenia">
+    <div class="who">
+      <div class="top">
+        <h1>Nexenia</h1>
+        <a class="follow" href="https://www.instagram.com/nexeniashop/" target="_blank" rel="noopener">Ikuti</a>
+      </div>
+      <p class="handle">@nexeniashop</p>
+    </div>
   </header>
 
   <section class="finder" aria-label="Cari produk">
-    <label for="q">Nomor produk di caption video</label>
+    <label for="q">Ketik nomor produk di caption video, lalu Enter<span>Tidak perlu scroll, hasil langsung muncul.</span></label>
     <div class="field">
       <svg class="glass" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" stroke="currentColor" stroke-width="2"/><path d="M13 13l4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
       <input id="q" type="search" inputmode="numeric" enterkeyhint="search"
@@ -362,7 +381,6 @@ footer p {
         <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="currentColor" opacity=".35"/><path d="M7 7l6 6M13 7l-6 6" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg>
       </button>
     </div>
-    <p class="hint">Hasil langsung muncul saat kamu mengetik.</p>
   </section>
 
   <div class="status" id="status" role="status" aria-live="polite"></div>
